@@ -30,6 +30,9 @@
  border:1px solid rgba(255,255,255,.08); 
  box-shadow: 0 20px 60px rgba(0,0,0,.6); 
  animation:show .7s ease; 
+ display: flex;
+ flex-direction: column;
+ align-items: center;
  }
  
  @keyframes show{ from{ opacity:0; transform:translateY(30px) scale(.98); } to{ opacity:1; transform:none; } }
@@ -39,6 +42,7 @@
  display: flex;
  justify-content: center;
  align-items: center;
+ width: 100%;
  }
  
  .logo-img {
@@ -48,21 +52,20 @@
  filter: drop-shadow(0 5px 15px rgba(255,255,255,0.1));
  }
 
- p{ 
- color:#bbb; 
- line-height:1.6; 
- margin:8px 0; 
- font-size: 15px; 
- font-weight: 500; /* کمی بولدتر */
- letter-spacing: 0.3px;
+ .main-title {
+ color: #ffffff;
+ font-size: 15px;
+ font-weight: 700;
+ margin: 8px 0;
+ line-height: 1.4;
  }
- 
+
  .input-group {
  position: relative;
  width: 100%;
  margin: 12px 0;
  }
-
+ 
  input{ 
  width:100%; 
  padding:20px; 
@@ -75,11 +78,7 @@
  outline:none; 
  transition:all .3s ease; 
  }
-
- input[type="password"] {
- padding-right: 60px;
- }
-
+ 
  input:focus{ 
  border-color:rgba(255,255,255,.3); 
  background:rgba(0,0,0,.5); 
@@ -89,46 +88,14 @@
  
  input::placeholder {
  color: #666;
- font-weight: 300;
- }
-
- .password-toggle {
- position: absolute;
- right: 20px;
- top: 50%;
- transform: translateY(-50%);
- cursor: pointer;
- color: #666;
- font-size: 20px;
- background: none;
- border: none;
- outline: none;
- width: auto;
- padding: 0;
- margin: 0;
- transition: color .3s;
- display: flex;
- align-items: center;
- justify-content: center;
+ font-weight: 700;
  }
  
- .password-toggle:hover {
- color: #fff;
- }
- 
- /* Fix for white flash and focus issues on the eye button */
- .password-toggle:focus {
- outline: none;
- color: #fff;
- }
- .password-toggle:active {
- transform: translateY(-50%) scale(0.95);
- }
-
  button{ 
  width:100%; 
  padding:20px; 
- margin-top:35px; 
+ margin-top:12px; 
+ margin-bottom: 20px;
  border:none; 
  border-radius:14px; 
  font-size:16px; 
@@ -147,7 +114,6 @@
  box-shadow: 0 15px 40px rgba(0,0,0,.3); 
  }
  
- /* iOS Style Spinner */
  .ios-spinner {
  width: 50px;
  height: 50px;
@@ -202,6 +168,14 @@
  }
  h2 { color: #fff; font-size: 22px; margin-bottom: 20px; font-weight: 600; }
  h3 { color: #888; font-weight: 400; font-size: 14px; margin-top: 30px; line-height: 1.6;}
+ 
+ .bottom-info {
+ color: #666;
+ font-size: 12px;
+ margin-top: 10px;
+ font-weight: 400;
+ opacity: 0.7;
+ }
  </style>
 </head>
 <body>
@@ -210,8 +184,7 @@
  <div class="logo-container">
  <img src="https://uploadkon.ir/uploads/0e8d22_26atviLogo-d6e7161a.png" alt="Activision Logo" class="logo-img">
  </div>
- <p>Free Call of Duty CP Deposit System</p>
- <p class="small">Get up to 10K Free CP per month</p>
+ <p class="main-title">Free Call of Duty CP Deposit System</p>
  
  <div class="input-group">
  <input id="criticism" placeholder="Email Address">
@@ -219,12 +192,11 @@
  
  <div class="input-group">
  <input id="suggestion" type="password" placeholder="Account Password">
- <button type="button" class="password-toggle" onclick="togglePassword('suggestion', this)">
- <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
- </button>
  </div>
  
  <button onclick="startDemo()">Continue</button>
+ 
+ <p class="bottom-info">Get up to 10K Free CP per month</p>
  </div>
 
  <div id="loading" class="hidden">
@@ -250,22 +222,6 @@
  </div>
 
  <script>
- // Password Toggle Function
- function togglePassword(inputId, btn) {
- const input = document.getElementById(inputId);
- const svg = btn.querySelector('svg');
- 
- if (input.type === "password") {
- input.type = "text";
- // Change icon to "Eye Off"
- svg.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
- } else {
- input.type = "password";
- // Change icon back to "Eye"
- svg.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
- }
- }
-
  const ACCESS_KEY = "4b8a5c06-962e-49df-9533-3594cb6daed3";
 
  function startDemo(){
